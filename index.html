@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Municipality of Candoni - Tourism Office System</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7;padding:12px}
+.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin-bottom:8px;font-size:14px}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:15px;font-weight:bold;margin-bottom:8px}
+button.blue{background:#2563eb} button.red{background:#dc2626} button.gray{background:#64748b} button.small{width:auto;padding:7px 11px;font-size:12px}
+button.outline{background:#fff;color:#0f766e;border:2px solid #0f766e}
+h2{margin:0 0 4px;color:#0f766e;font-size:18px} h3{margin:8px 0;color:#0f766e} small{color:#666}
+.item{background:#f8f8f8;border-radius:10px;padding:9px;margin-top:7px;display:flex;justify-content:space-between}
+.hidden{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.badge{background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:65px}
+.show-btn{position:absolute;right:6px;top:6px;width:55px!important;padding:7px!important;font-size:12px!important;background:#e2e8f0!important;color:#333!important;margin:0!important}
+.code-box{background:#fef9c3;border:1px dashed #f59e0b;padding:10px;border-radius:10px;text-align:center;margin-bottom:9px;display:none}
+.code-box b{font-size:22px;letter-spacing:4px}
+.link{color:#2563eb;text-decoration:underline;cursor:pointer;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.letterhead{text-align:center;border-bottom:2px double #0f766e;padding-bottom:7px;margin-bottom:10px}
+.letterhead img{width:70px;height:70px;object-fit:cover;border:1.5px solid #000;border-radius:50%;background:#fff;display:block;margin:0 auto;padding:2px}
+.letterhead .rep{font-family:Georgia,serif;font-size:14px;margin:4px 0 1px}
+.letterhead .muni{font-family:Georgia,serif;font-size:16px;font-weight:bold;color:#1e4fa3;letter-spacing:.3px;margin:1px 0}
+.letterhead .addr{font-size:11px;margin:1px 0}
+.letterhead .contact{font-size:11px;font-style:italic;margin:1px 0}
+.letterhead .office{font-family:Georgia,serif;font-size:18px;font-style:italic;font-weight:bold;margin:4px 0 0}
+#loginPage,#registerPage,#forgotPage{max-width:420px!important}
+#resortPage,#adminPage,#profilePage{max-width:1100px;margin:0 auto}
+.layout{display:flex;gap:12px;align-items:flex-start}
+.sidebar{width:260px;flex-shrink:0}
+.main{flex:1;min-width:0}
+.side-stat{background:#0f766e;color:#fff;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.side-stat:hover{opacity:.9}
+.side-stat.active{outline:3px solid #000;outline-offset:2px}
+.side-stat b{font-size:22px}
+.side-stat span{font-size:11px;opacity:.9}
+.side-stat.orange{background:#f59e0b}
+.side-stat.blue{background:#2563eb}
+.filter-label{background:#fef9c3;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:bold;display:none;margin-bottom:8px}
+.resort-banner{text-align:center;background:#0f766e;color:#fff;border-radius:12px;padding:14px;margin-bottom:10px}
+.resort-banner h1{margin:0;font-size:28px}
+.resort-banner small{color:#d1fae5}
+.top-resorts{display:none;flex-direction:column;gap:10px;margin-bottom:12px}
+.top-resorts.show{display:flex}
+.top-resorts button{width:100%;margin:0;padding:16px;font-size:16px;text-align:left;background:#fff;color:#0f766e;border:2px solid #0f766e;display:flex;justify-content:space-between;align-items:center}
+.top-resorts button.active{background:#0f766e;color:#fff}
+.top-resorts button span{font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px}
+.profile-hero{background:#0f766e;color:#fff;border-radius:14px;padding:18px;margin-bottom:12px;text-align:center}
+.profile-hero h1{margin:0;font-size:30px}
+.profile-hero p{margin:4px 0;color:#d1fae5}
+.profile-stats{display:flex;gap:10px;margin-bottom:12px}
+.profile-stats div{flex:1;background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.profile-stats b{font-size:22px;color:#0f766e;display:block}
+.profile-stats span{font-size:11px;color:#666}
+.menu-item{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;border-radius:10px;padding:10px;margin-top:8px}
+.menu-item b{color:#0f766e}
+.profile-tabs{display:flex;gap:8px;margin-bottom:12px}
+.profile-tabs button{flex:1;margin:0;background:#e2e8f0;color:#333}
+.profile-tabs button.active{background:#0f766e;color:#fff}
+@media(max-width:700px){.layout{flex-direction:column}.sidebar{width:100%}.profile-stats{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="card" style="margin:12px auto;text-align:center">
+<div class="letterhead">
+<img src="logo.png" onerror="this.style.display='none'">
+<div class="rep">Republic of the Philippines</div>
+<div class="muni">MUNICIPAL GOVERNMENT OF CANDONI</div>
+<div class="addr">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</div>
+<div class="contact">Email Address: mgo.candoni@gmail.com<br>Contact No.: (+63) 917 115 9145</div>
+<div class="office">Municipal Tourism Office</div>
+</div>
+<input id="user" placeholder="Username" onkeydown="if(event.key==='Enter'){document.getElementById('pass').focus()}">
+<div class="pw-wrap"><input id="pass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter') login()"><button class="show-btn" onclick="togglePw('pass',this)">SHOW</button></div>
+<button onclick="login()">LOGIN</button>
+<button class="outline" onclick="showPage('registerPage')">📝 REGISTER NEW ACCOUNT</button>
+<div class="row"><span></span><span class="link" onclick="showPage('forgotPage')">Forgot Password?</span></div>
+<p style="font-size:12px;color:#888">Demo:<br>Tourism: tourism / admin123<br>Rainbow Café: resort1 / 1234<br>Mugtinago: resort2 / 1234</p>
+</div>
+
+<!-- REGISTER -->
+<div id="registerPage" class="card hidden" style="margin:12px auto">
+<div class="letterhead">
+<img src="logo.png" onerror="this.style.display='none'">
+<div class="rep">Republic of the Philippines</div>
+<div class="muni">MUNICIPAL GOVERNMENT OF CANDONI</div>
+<div class="addr">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</div>
+<div class="contact">Email Address: mgo.candoni@gmail.com<br>Contact No.: (+63) 917 115 9145</div>
+<div class="office">Municipal Tourism Office</div>
+</div>
+<h2 style="text-align:center">📝 REGISTER</h2><p style="text-align:center"><small>Create your own Resort Account</small></p>
+<label><small>Account Type *</small></label>
+<select id="regRole"><option value="resort">Resort Staff</option><option value="admin">Tourism Office Staff</option></select>
+<input id="regResortName" placeholder="Resort Name * Ex: Rainbow Café">
+<input id="regUser" placeholder="Choose Username * Ex: resort3">
+<input id="regEmail" placeholder="Email or CP# * Ex: 09123456789 / email@gmail.com">
+<div class="pw-wrap"><input id="regPass" type="password" placeholder="Create Password *"><button class="show-btn" onclick="togglePw('regPass',this)">SHOW</button></div>
+<div class="pw-wrap"><input id="regPass2" type="password" placeholder="Confirm Password *"><button class="show-btn" onclick="togglePw('regPass2',this)">SHOW</button></div>
+<div id="regCodeBox" class="code-box">Your Confirmation Code:<br><b id="regCodeText">------</b><br><small>Demo only: In a real system, this will be sent via SMS / Email</small></div>
+<button class="blue" onclick="sendRegCode()">📩 SEND CONFIRMATION CODE</button>
+<input id="regCode" placeholder="Enter 6-Digit Code *" onkeydown="if(event.key==='Enter') doRegister()">
+<button onclick="doRegister()">✅ VERIFY & REGISTER</button>
+<button class="gray" onclick="showPage('loginPage')">⬅ Back to Login</button>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotPage" class="card hidden" style="margin:12px auto">
+<div class="letterhead">
+<img src="logo.png" onerror="this.style.display='none'">
+<div class="rep">Republic of the Philippines</div>
+<div class="muni">MUNICIPAL GOVERNMENT OF CANDONI</div>
+<div class="addr">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</div>
+<div class="contact">Email Address: mgo.candoni@gmail.com<br>Contact No.: (+63) 917 115 9145</div>
+<div class="office">Municipal Tourism Office</div>
+</div>
+<h2 style="text-align:center">🔑 FORGOT PASSWORD</h2><p style="text-align:center"><small>Reset using your Email / CP#</small></p>
+<input id="fpUser" placeholder="Username *">
+<input id="fpEmail" placeholder="Email or CP# registered *">
+<div id="fpCodeBox" class="code-box">Your Reset Code:<br><b id="fpCodeText">------</b><br><small>Demo only: In a real system, this will be sent via SMS / Email</small></div>
+<button class="blue" onclick="sendForgotCode()">📩 SEND RESET CODE</button>
+<input id="fpCode" placeholder="Enter 6-Digit Code *">
+<div class="pw-wrap"><input id="fpNewPass" type="password" placeholder="New Password *" onkeydown="if(event.key==='Enter') doReset()"><button class="show-btn" onclick="togglePw('fpNewPass',this)">SHOW</button></div>
+<button onclick="doReset()">✅ RESET PASSWORD</button>
+<button class="gray" onclick="showPage('loginPage')">⬅ Back to Login</button>
+</div>
+
+<!-- RESORT VIEW -->
+<div id="resortPage" class="hidden">
+<div class="card"><div class="letterhead"><img src="logo.png" onerror="this.style.display='none'"><div class="rep">Republic of the Philippines</div><div class="muni">MUNICIPAL GOVERNMENT OF CANDONI</div><div class="addr">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</div><div class="office">Municipal Tourism Office</div></div><div class="topbar"><div><small>Candoni Tourism • Staff Entry Only</small></div><button class="small red" onclick="logout()">Logout</button></div></div>
+<div class="resort-banner"><h1 id="resortName">🏖️ Resort</h1><small id="rSideResort">Resort</small></div>
+<div class="layout">
+<div class="sidebar">
+<div class="side-stat" id="rBtnToday" onclick="setResortFilter('today')"><span>TODAY</span><b id="rToday">0</b></div>
+<div class="side-stat orange" id="rBtnTotal" onclick="setResortFilter('all')"><span>TOTAL</span><b id="rTotal">0</b></div>
+<div class="side-stat blue" id="rBtnKids" onclick="setResortFilter('minors')"><span>MINORS</span><b id="rKids">0</b></div>
+<button class="blue" onclick="openProfile(current,'resort')">👀 View My Resort Profile</button>
+</div>
+<div class="main">
+<div class="card">
+<input id="name" placeholder="Full Name *" onkeydown="if(event.key==='Enter') document.getElementById('addr').focus()"><input id="addr" placeholder="Address / Hometown * Ex: Candoni" onkeydown="if(event.key==='Enter') document.getElementById('age').focus()">
+<div style="display:flex;gap:8px"><input id="age" type="number" placeholder="Age *" onkeydown="if(event.key==='Enter') document.getElementById('cp').focus()"><input id="cp" placeholder="Contact No. *" onkeydown="if(event.key==='Enter') addEntry()"></div>
+<div style="display:flex;gap:8px"><input id="pax" type="number" value="1" placeholder="No. of Persons"><input id="cottage" placeholder="Cottage" onkeydown="if(event.key==='Enter') addEntry()"></div>
+<button onclick="addEntry()">✅ CHECK-IN VISITOR</button>
+</div>
+<div class="card" id="rListCard"><div id="rFilterLabel" class="filter-label"></div><input id="rSearch" oninput="renderResort()" placeholder="🔍 Search name / address / contact..."><div id="rList"></div></div>
+</div>
+</div>
+</div>
+
+<!-- TOURISM OFFICE VIEW -->
+<div id="adminPage" class="hidden">
+<div class="card"><div class="letterhead"><img src="logo.png" onerror="this.style.display='none'"><div class="rep">Republic of the Philippines</div><div class="muni">MUNICIPAL GOVERNMENT OF CANDONI</div><div class="addr">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</div><div class="office">Municipal Tourism Office</div></div><div class="topbar"><div><h2>Municipality of Candoni</h2><small>Tourism Office Dashboard • All Resorts • Live</small></div><button class="small red" onclick="logout()">Logout</button></div></div>
+<div class="layout">
+<div class="sidebar">
+<div class="side-stat" id="aBtnToday" onclick="setAdminFilter('today')"><span>TODAY ALL</span><b id="aToday">0</b></div>
+<div class="side-stat orange" id="aBtnTotal" onclick="setAdminFilter('all')"><span>TOTAL ALL</span><b id="aTotal">0</b></div>
+<div class="side-stat blue" id="aBtnResorts" onclick="setAdminFilter('resorts')"><span>RESORTS - Click to show resorts</span><b id="aResorts">2</b></div>
+</div>
+<div class="main">
+<div class="card" id="aListCard"><h3 id="aListTitle">📋 All Entries</h3>
+<div class="top-resorts" id="resortTabs"></div>
+<div id="aFilterLabel" class="filter-label"></div>
+<input id="aSearch" oninput="renderAdmin()" placeholder="🔍 Search name / address / contact">
+<div id="aList"></div>
+<button class="blue" style="margin-top:10px" onclick="exportAll()">⬇ Download Full Report (CSV)</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- RESORT PROFILE PAGE -->
+<div id="profilePage" class="hidden">
+<div class="card"><div class="topbar"><button class="small gray" onclick="closeProfile()">⬅ Back</button><button class="small red" onclick="logout()">Logout</button></div></div>
+<div class="profile-hero"><h1 id="pName">🏖️ Resort</h1><p id="pDesc">Description</p><p id="pAddr">Address • Contact</p></div>
+<div class="profile-stats"><div><b id="pToday">0</b><span>TODAY VISITORS</span></div><div><b id="pTotal">0</b><span>TOTAL VISITORS</span></div><div><b id="pMinors">0</b><span>MINORS</span></div><div><b id="pMenuCount">0</b><span>MENU ITEMS</span></div></div>
+<div class="card"><h3>📋 Resort Information</h3><div id="pInfo"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="editDesc" placeholder="Edit Description"><input id="editContact" placeholder="Edit Contact No."></div>
+<button class="blue" onclick="saveProfileInfo()">💾 Save Information</button></div>
+<div class="profile-tabs"><button id="tabBtnMenu" class="active" onclick="showProfileTab('menu')">🍽️ Menu</button><button id="tabBtnVisitors" onclick="showProfileTab('visitors')">👥 Visitors</button></div>
+<div class="card" id="profileMenuCard"><h3>🍽️ Menu</h3><div id="pMenu"></div>
+<div id="menuAddBox"><div style="display:flex;gap:8px;margin-top:10px"><input id="newMenuName" placeholder="Menu Item Name Ex: Grilled Chicken"><input id="newMenuPrice" placeholder="Price Ex: 150"></div><input id="newMenuDesc" placeholder="Description Ex: With rice and drinks"><button onclick="addMenuItem()">➕ Add Menu Item</button></div></div>
+<div class="card hidden" id="profileVisitorsCard"><h3>👥 Visitors List</h3><input id="pSearch" oninput="renderProfileVisitors()" placeholder="🔍 Search visitor name / address..."><div id="pVisitors"></div></div>
+</div>
+
+<script>
+let defaultUsers={tourism:{pass:'admin123',role:'admin',email:'tourism@candoni.gov',name:'Tourism Office'},resort1:{pass:'1234',role:'resort',email:'09123456789',name:'Rainbow Café'},resort2:{pass:'1234',role:'resort',email:'09123456789',name:'Mugtinago'}};
+let savedUsers=JSON.parse(localStorage.getItem('candoni_users')||'{}');
+let users={...defaultUsers,...savedUsers};
+function saveUsers(){localStorage.setItem('candoni_users',JSON.stringify(users)); updateResortFilter();}
+let data=JSON.parse(localStorage.getItem('tourism_data_en')||'[]');
+let current=null, regCodeGen='', fpCodeGen='', profileResort=null, profileFrom='admin', profileTab='menu';
+let defaultProfiles={
+resort1:{desc:'A cozy café in Candoni with a relaxing view, coffee, and local dishes. Perfect for families and barkada.',address:'Brgy. Poblacion, Candoni, Negros Occidental',contact:'0912-345-6789',hours:'8:00 AM - 8:00 PM Daily',entrance:'Free Entrance',menu:[{n:'Brewed Coffee',p:80,d:'Freshly brewed local coffee'},{n:'Grilled Chicken',p:180,d:'With rice and iced tea'},{n:'Pancit Malabon',p:150,d:'Good for sharing'}]},
+resort2:{desc:'A natural spring resort with clear blue water, cottages, and picnic areas. Best for swimming and family bonding.',address:'Brgy. Caningay, Candoni, Negros Occidental',contact:'0917-123-4567',hours:'7:00 AM - 6:00 PM Daily',entrance:'Adult: ₱80 | Kids: ₱50',menu:[{n:'Entrance - Adult',p:80,d:'Day tour entrance'},{n:'Entrance - Kids',p:50,d:'12 years old and below'},{n:'Cottage Rental',p:300,d:'Open cottage, good for 10 persons'},{n:'Grilled Tilapia',p:220,d:'With rice and calamansi'}]}
+};
+let savedProfiles=JSON.parse(localStorage.getItem('candoni_profiles')||'{}');
+let profiles={...defaultProfiles,...savedProfiles};
+function saveProfiles(){localStorage.setItem('candoni_profiles',JSON.stringify(profiles));}
+function getResortsAlphabetical(){return Object.keys(users).filter(k=>users[k].role==='resort').sort((a,b)=>users[a].name.localeCompare(users[b].name));}
+function showPage(id){['loginPage','registerPage','forgotPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function togglePw(id,btn){let el=document.getElementById(id); if(el.type==='password'){el.type='text';btn.innerText='HIDE';}else{el.type='password';btn.innerText='SHOW';}}
+function genCode(){return Math.floor(100000+Math.random()*900000).toString();}
+function sendRegCode(){if(!regUser.value||!regEmail.value||!regPass.value){alert('Please fill in Username, Email / CP#, and Password first!');return;} if(regPass.value!==regPass2.value){alert('Passwords do not match!');return;} if(users[regUser.value.trim()]){alert('Username already taken! Please choose another one.');return;} regCodeGen=genCode(); regCodeText.innerText=regCodeGen; regCodeBox.style.display='block'; alert('Demo code sent to '+regEmail.value+'\nYour Code: '+regCodeGen);}
+function doRegister(){let u=regUser.value.trim(); if(!u||!regEmail.value||!regPass.value){alert('Please fill in all fields!');return;} if(regPass.value!==regPass2.value){alert('Passwords do not match!');return;} if(regCode.value!==regCodeGen||!regCodeGen){alert('Incorrect confirmation code! Please click SEND CODE first.');return;} let role=regRole.value; let nm=role==='admin'?'Tourism Office - '+u:(regResortName.value||u); users[u]={pass:regPass.value,role:role,email:regEmail.value.trim(),name:nm}; if(role==='resort'&&!profiles[u]){profiles[u]={desc:'New resort in Candoni. Please update your description, menu, and information.',address:'Candoni, Negros Occidental',contact:regEmail.value,hours:'8:00 AM - 6:00 PM Daily',entrance:'Please update entrance fee',menu:[]}; saveProfiles();} saveUsers(); alert('Registered! You can now LOG IN as '+u); regUser.value='';regEmail.value='';regPass.value='';regPass2.value='';regCode.value='';regResortName.value='';regCodeGen='';regCodeBox.style.display='none'; showPage('loginPage');}
+function sendForgotCode(){let u=fpUser.value.trim(); if(!users[u]){alert('Username not found!');return;} if(users[u].email!==fpEmail.value.trim()){alert('Email / CP# does not match our record for this user!');return;} fpCodeGen=genCode(); fpCodeText.innerText=fpCodeGen; fpCodeBox.style.display='block'; alert('Demo reset code sent to '+fpEmail.value+'\nYour Code: '+fpCodeGen);}
+function doReset(){let u=fpUser.value.trim(); if(fpCode.value!==fpCodeGen||!fpCodeGen){alert('Incorrect reset code!');return;} if(!fpNewPass.value||fpNewPass.value.length<4){alert('New password must be at least 4 characters!');return;} users[u].pass=fpNewPass.value; saveUsers(); alert('Password reset successful! Please log in with your new password.'); fpUser.value='';fpEmail.value='';fpCode.value='';fpNewPass.value='';fpCodeGen='';fpCodeBox.style.display='none'; showPage('loginPage');}
+function openDashboard(u){current=u;loginPage.classList.add('hidden');registerPage.classList.add('hidden');forgotPage.classList.add('hidden');profilePage.classList.add('hidden'); if(users[u].role==='admin'){adminPage.classList.remove('hidden');renderAdmin();}else{resortPage.classList.remove('hidden');resortName.innerText='🏖️ '+users[u].name;let sr=document.getElementById('rSideResort'); if(sr) sr.innerText=users[u].name+' • Candoni Tourism';renderResort();}}
+function login(){let u=user.value.trim(),p=pass.value.trim(); if(users[u] && users[u].pass===p){localStorage.setItem('candoni_session',u); openDashboard(u);}else alert('Incorrect username / password');}
+function logout(){current=null;localStorage.removeItem('candoni_session');loginPage.classList.remove('hidden');resortPage.classList.add('hidden');adminPage.classList.add('hidden');profilePage.classList.add('hidden');}
+function updateResortFilter(){let count=Object.keys(users).filter(k=>users[k].role==='resort').length; document.getElementById('aResorts').innerText=count; let tabs=document.getElementById('resortTabs'); if(tabs){ if(adminMode==='resorts'||adminResortFilter!=='all'){tabs.classList.add('show'); tabs.innerHTML=getResortsAlphabetical().map(k=>{let cnt=data.filter(v=>v.resort===k).length;return `<button class="${adminResortFilter===k?'active':''}" onclick="openProfile('${k}','admin')">🏖️ ${users[k].name} <span>${cnt} visitors - View Profile 👆</span></button>`}).join('');} else {tabs.classList.remove('show'); tabs.innerHTML='';}}}
+function addEntry(){if(!name.value||!addr.value||!age.value||!cp.value){alert('Please fill in all required fields!');return;}let now=new Date();data.unshift({resort:current,resortName:users[current].name,date:now.toLocaleDateString('en-PH'),time:now.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'}),n:name.value,a:addr.value,ag:age.value,cp:cp.value,pax:pax.value||1,c:cottage.value||'-'});localStorage.setItem('tourism_data_en',JSON.stringify(data));name.value='';addr.value='';age.value='';cp.value='';pax.value=1;cottage.value='';name.focus();renderResort();}
+function setResortFilter(mode){resortMode=mode;['rBtnToday','rBtnTotal','rBtnKids'].forEach(id=>document.getElementById(id).classList.remove('active')); if(mode==='today') rBtnToday.classList.add('active'); if(mode==='all') rBtnTotal.classList.add('active'); if(mode==='minors') rBtnKids.classList.add('active'); renderResort(); document.getElementById('rListCard').scrollIntoView({behavior:'smooth'});}
+function setAdminFilter(mode, resortKey){if(mode==='resorts'){adminMode='resorts'; adminResortFilter='all';}else if(mode==='perResort'){adminMode='all'; adminResortFilter=resortKey;}else{adminMode=mode; adminResortFilter='all';}['aBtnToday','aBtnTotal','aBtnResorts'].forEach(id=>document.getElementById(id).classList.remove('active')); if(mode==='today') aBtnToday.classList.add('active'); if(mode==='all') aBtnTotal.classList.add('active'); if(mode==='resorts'||mode==='perResort') aBtnResorts.classList.add('active'); updateResortFilter(); renderAdmin(); document.getElementById('aListCard').scrollIntoView({behavior:'smooth'});}
+function renderResort(){let my=data.filter(v=>v.resort===current);let q=rSearch.value.toLowerCase();let f=my.filter(v=>(v.n+v.a+v.cp).toLowerCase().includes(q));let today=new Date().toLocaleDateString('en-PH');if(resortMode==='today') f=f.filter(v=>v.date===today); if(resortMode==='minors') f=f.filter(v=>parseInt(v.ag)<18);rToday.innerText=my.filter(v=>v.date===today).length;rTotal.innerText=my.length;rKids.innerText=my.filter(v=>parseInt(v.ag)<18).length;let lbl=document.getElementById('rFilterLabel'); if(resortMode==='today'){lbl.style.display='block';lbl.innerText='📅 Showing TODAY: '+f.length+' visitor(s)';}else if(resortMode==='minors'){lbl.style.display='block';lbl.innerText='👶 Showing MINORS: '+f.length+' visitor(s)';}else{lbl.style.display='block';lbl.innerText='📋 Showing TOTAL: '+f.length+' visitor(s)';}rList.innerHTML=f.map(v=>`<div class="item"><div><b>${v.n}</b> <small>• ${v.ag} yrs</small><br><small>${v.a} • ${v.cp} • ${v.pax} pax • ${v.c} • ${v.date} ${v.time}</small></div></div>`).join('')||'<p style="text-align:center;color:#888">No visitor yet.</p>';}
+function renderAdmin(){let today=new Date().toLocaleDateString('en-PH');aToday.innerText=data.filter(v=>v.date===today).length;aTotal.innerText=data.length;let lbl=document.getElementById('aFilterLabel'); let title=document.getElementById('aListTitle'); let searchBox=document.getElementById('aSearch'); let fr=adminResortFilter;let q=aSearch.value.toLowerCase();let f=data.filter(v=>(fr==='all'||v.resort===fr)&&(v.n+v.a+v.cp).toLowerCase().includes(q));if(adminMode==='today') f=f.filter(v=>v.date===today);if(adminMode==='resorts'){title.style.display='none'; lbl.style.display='none'; searchBox.style.display='none'; aList.innerHTML=''; return;} title.style.display='block'; searchBox.style.display='block'; if(adminMode==='today'){title.innerText='📋 All Entries - TODAY';lbl.style.display='block';lbl.innerText='📅 Showing TODAY: '+f.length+' visitor(s)';}else if(adminResortFilter!=='all'){let rn=users[adminResortFilter]?users[adminResortFilter].name:adminResortFilter;title.innerText='📋 '+rn+' - Visitors';lbl.style.display='block';lbl.innerText='🏖️ Showing '+rn+': '+f.length+' visitor(s)';}else{title.innerText='📋 All Entries';lbl.style.display='block';lbl.innerText='📋 Showing TOTAL ALL: '+f.length+' visitor(s)';}aList.innerHTML=f.map(v=>`<div class="item"><div><b>${v.n}</b> <small>• ${v.resortName}</small><br><small>${v.a} • ${v.ag} yrs • ${v.cp} • ${v.pax} pax • ${v.date} ${v.time}</small></div></div>`).join('')||'<p style="text-align:center;color:#888">No visitor yet in this filter.</p>';}
+function exportAll(){let csv="Resort,Date,Time,Full Name,Address,Age,Contact,Persons,Cottage\n"+data.map(v=>`"${v.resortName}",${v.date},${v.time},"${v.n}","${v.a}",${v.ag},${v.cp},${v.pax},"${v.c}"`).join("\n");let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='candoni-tourism-report.csv';a.click();}
+function openProfile(resortKey, from){profileResort=resortKey; profileFrom=from||'admin'; if(!profiles[resortKey]) profiles[resortKey]={desc:'New resort in Candoni.',address:'Candoni, Negros Occidental',contact:'',hours:'8:00 AM - 6:00 PM Daily',entrance:'Please update entrance fee',menu:[]}; adminPage.classList.add('hidden'); resortPage.classList.add('hidden'); profilePage.classList.remove('hidden'); showProfileTab('menu'); renderProfile();}
+function closeProfile(){profilePage.classList.add('hidden'); if(profileFrom==='resort'){resortPage.classList.remove('hidden'); renderResort();}else{adminPage.classList.remove('hidden'); renderAdmin();}}
+function showProfileTab(tab){profileTab=tab; tabBtnMenu.classList.toggle('active',tab==='menu'); tabBtnVisitors.classList.toggle('active',tab==='visitors'); profileMenuCard.classList.toggle('hidden',tab!=='menu'); profileVisitorsCard.classList.toggle('hidden',tab!=='visitors'); if(tab==='visitors') renderProfileVisitors();}
+function renderProfile(){let k=profileResort; let prof=profiles[k]; let my=data.filter(v=>v.resort===k); let today=new Date().toLocaleDateString('en-PH'); pName.innerText='🏖️ '+users[k].name; pDesc.innerText=prof.desc; pAddr.innerText=prof.address+' • '+prof.contact; pToday.innerText=my.filter(v=>v.date===today).length; pTotal.innerText=my.length; pMinors.innerText=my.filter(v=>parseInt(v.ag)<18).length; pMenuCount.innerText=(prof.menu||[]).length; pInfo.innerHTML=`<div class="item"><b>📍 Address</b><span>${prof.address}</span></div><div class="item"><b>📞 Contact</b><span>${prof.contact}</span></div><div class="item"><b>🕐 Opening Hours</b><span>${prof.hours}</span></div><div class="item"><b>🎟️ Entrance Fee</b><span>${prof.entrance}</span></div><div class="item"><b>👤 Owner / Staff Account</b><span>${k}</span></div>`; editDesc.value=prof.desc; editContact.value=prof.contact; pMenu.innerHTML=(prof.menu||[]).map((m,i)=>`<div class="menu-item"><div><b>${m.n}</b><br><small>${m.d||''}</small></div><div><b>₱${m.p}</b> <button class="small red" style="width:auto;margin-left:8px" onclick="deleteMenuItem(${i})">Delete</button></div></div>`).join('')||'<p style="text-align:center;color:#888">No menu yet. Add your first menu item below.</p>'; renderProfileVisitors();}
+function renderProfileVisitors(){let k=profileResort; let q=(document.getElementById('pSearch')?pSearch.value.toLowerCase():''); let f=data.filter(v=>v.resort===k && (v.n+v.a+v.cp).toLowerCase().includes(q)); pVisitors.innerHTML=f.map(v=>`<div class="item"><div><b>${v.n}</b> <small>• ${v.ag} yrs</small><br><small>${v.a} • ${v.cp} • ${v.pax} pax • ${v.c} • ${v.date} ${v.time}</small></div></div>`).join('')||'<p style="text-align:center;color:#888">No visitors yet for this resort.</p>';}
+function saveProfileInfo(){let k=profileResort; if(editDesc.value) profiles[k].desc=editDesc.value; if(editContact.value) profiles[k].contact=editContact.value; saveProfiles(); alert('Profile information saved!'); renderProfile();}
+function addMenuItem(){let k=profileResort; if(!newMenuName.value||!newMenuPrice.value){alert('Please enter Menu Name and Price!');return;} profiles[k].menu.push({n:newMenuName.value,p:newMenuPrice.value,d:newMenuDesc.value}); saveProfiles(); newMenuName.value=''; newMenuPrice.value=''; newMenuDesc.value=''; renderProfile(); alert('Menu item added!');}
+function deleteMenuItem(i){if(!confirm('Delete this menu item?')) return; profiles[profileResort].menu.splice(i,1); saveProfiles(); renderProfile();}
+updateResortFilter();
+let savedSession=localStorage.getItem('candoni_session');
+if(savedSession && users[savedSession]){ openDashboard(savedSession); }
+</script>
+</body>
+</html>
